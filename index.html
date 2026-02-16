@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SecureVote</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-blue-500 h-screen flex items-center justify-center">
+
+<div id="app" class="bg-white p-8 rounded shadow w-96 text-center">
+  <h1 class="text-2xl font-bold mb-4">SecureVote</h1>
+
+  <!-- Login Form -->
+  <div id="login">
+    <input id="name" placeholder="Enter Name" class="w-full p-2 border mb-3 rounded">
+    <input id="mobile" placeholder="Enter Mobile Number" class="w-full p-2 border mb-3 rounded">
+    <button onclick="sendOTP()" class="w-full bg-blue-600 text-white p-2 rounded">
+      Send OTP
+    </button>
+  </div>
+
+  <!-- OTP Section -->
+  <div id="otpSection" class="hidden">
+    <p class="text-green-600 mb-2">Demo OTP: 1234</p>
+    <input id="otp" placeholder="Enter OTP" class="w-full p-2 border mb-3 rounded">
+    <button onclick="verifyOTP()" class="w-full bg-green-600 text-white p-2 rounded">
+      Verify
+    </button>
+  </div>
+
+  <!-- Voting Section -->
+  <div id="voteSection" class="hidden">
+    <h2 class="text-xl font-bold mb-3">Select Candidate</h2>
+    <button onclick="vote(0)" class="w-full bg-purple-600 text-white p-2 rounded mb-2">Arjun</button>
+    <button onclick="vote(1)" class="w-full bg-purple-600 text-white p-2 rounded mb-2">Karthik</button>
+    <button onclick="vote(2)" class="w-full bg-purple-600 text-white p-2 rounded mb-2">Vijay</button>
+    <button onclick="vote(3)" class="w-full bg-purple-600 text-white p-2 rounded">Surya</button>
+  </div>
+
+  <!-- Success Message -->
+  <div id="success" class="hidden">
+    <h2 class="text-2xl font-bold text-green-600">Vote Successful!</h2>
+  </div>
+
+  <div class="mt-4">
+    <button onclick="showAdmin()" class="text-blue-600 underline text-sm">
+      Admin Panel
+    </button>
+  </div>
+</div>
+
+<script>
+let votes = [0,0,0,0];
+let votedUsers = {};
+
+function sendOTP(){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("otpSection").classList.remove("hidden");
+}
+
+function verifyOTP(){
+  let mobile = document.getElementById("mobile").value;
+  let otp = document.getElementById("otp").value;
+
+  if(otp !== "1234"){
+    alert("Invalid OTP");
+    return;
+  }
+
+  if(votedUsers[mobile]){
+    alert("Already Voted!");
+    return;
+  }
+
+  document.getElementById("otpSection").classList.add("hidden");
+  document.getElementById("voteSection").classList.remove("hidden");
+}
+
+function vote(index){
+  let mobile = document.getElementById("mobile").value;
+
+  if(votedUsers[mobile]){
+    alert("Already Voted!");
+    return;
+  }
+
+  votes[index]++;
+  votedUsers[mobile] = true;
+
+  document.getElementById("voteSection").classList.add("hidden");
+  document.getElementById("success").classList.remove("hidden");
+}
+
+function showAdmin(){
+  alert(
+    "Arjun: " + votes[0] + "\n" +
+    "Karthik: " + votes[1] + "\n" +
+    "Vijay: " + votes[2] + "\n" +
+    "Surya: " + votes[3]
+  );
+}
+</script>
+
+</body>
+</html>
